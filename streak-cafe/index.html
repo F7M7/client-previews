@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="نموذج موقع ستريك كافيه للمعاينة: قهوة ومشروبات وحلويات ومنيو وطلب عبر واتساب والموقع. المنيو والأسعار والموقع وساعات العمل تُضاف من العميل.">
+<link rel="icon" href="data:,">
+<title>ستريك كافيه | نموذج موقع للمعاينة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --ink:#241611;
+  --ink-soft:#55443a;
+  --coffee:#5b3423;
+  --clay:#b6532d;
+  --clay-deep:#8d3d20;
+  --cream:#f7efdf;
+  --paper:#fffaf0;
+  --card:rgba(255,250,240,.86);
+  --gold:#c9932f;
+  --gold-2:#e5b85c;
+  --sand:#f3dfba;
+  --muted:#75665c;
+  --line:rgba(36,22,17,.14);
+  --topbar:rgba(255,250,240,.88);
+  --map-bg:#e9dcc3;
+  --map-road:#fffaf0;
+  --map-block:#dfcda6;
+  --wa:#178a43;
+  --shadow:0 24px 70px rgba(36,22,17,.18);
+  --radius:28px;
+  --max:1180px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --ink:#f3e9d7;
+    --ink-soft:#ddcdb4;
+    --coffee:#d9a06b;
+    --clay:#e08a5f;
+    --clay-deep:#c96a41;
+    --cream:#f7efdf;
+    --paper:#241a13;
+    --card:rgba(36,26,19,.88);
+    --gold:#e5b85c;
+    --sand:#3a2a1c;
+    --muted:#c2b09c;
+    --line:rgba(243,233,215,.16);
+    --topbar:rgba(23,16,12,.88);
+    --map-bg:#2b2016;
+    --map-road:#4a3826;
+    --map-block:#382a1c;
+    --wa:#1fa855;
+    --shadow:0 24px 70px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 88% 2%,rgba(229,184,92,.30),transparent 28rem),
+    linear-gradient(180deg,#fbf5e8,#f5ead5 48%,#f3e7d3);
+  font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+  line-height:1.75;
+  overflow-x:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+@media (prefers-color-scheme:dark){
+  body{background:
+    radial-gradient(circle at 88% 2%,rgba(229,184,92,.14),transparent 28rem),
+    linear-gradient(180deg,#1b130d,#17100c 48%,#140e0a);}
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+.wrap{width:min(var(--max),calc(100% - 32px));margin-inline:auto}
+h1,h2,.display{font-family:"El Messiri","IBM Plex Sans Arabic",serif}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:var(--topbar);border-bottom:1px solid var(--line)}
+.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:1.12rem;padding-block:8px}
+.brand-mark{width:46px;height:46px;flex:none;display:grid;place-items:center;color:#f7efdf;background:linear-gradient(145deg,#6b3f28,#3c2113);border-radius:16px 16px 16px 5px}
+.brand-mark svg{width:26px;height:26px}
+.brand small{display:block;color:var(--muted);font-size:.74rem;font-weight:600;line-height:1.3}
+.nav-links{display:flex;align-items:center;gap:6px;font-weight:600}
+.nav-links a{padding:10px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.nav-links a:hover{background:var(--sand)}
+.nav-cta{background:#241611;color:#fffaf0 !important;padding-inline:20px !important}
+@media (prefers-color-scheme:dark){.nav-cta{background:var(--gold-2);color:#241611 !important}}
+
+/* ---------- hero ---------- */
+.hero{padding:56px 0 76px}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:44px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid rgba(182,83,45,.35);border-radius:999px;background:var(--card);color:var(--clay);font-weight:700;font-size:.9rem}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
+h1{margin:20px 0 14px;font-size:clamp(2.6rem,6vw,5.2rem);line-height:1.18;font-weight:700}
+h1 .accent{color:var(--clay)}
+.lead{max-width:650px;color:var(--ink-soft);font-size:clamp(1.05rem,2vw,1.28rem);margin:0}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:12px 24px;border-radius:16px;font-weight:700;border:1px solid transparent;cursor:pointer}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-primary{background:var(--wa);color:#fff}
+.btn-primary:hover{background:#14753a}
+.btn-dark{background:#241611;color:#fffaf0}
+@media (prefers-color-scheme:dark){.btn-dark{background:var(--gold-2);color:#241611}}
+.btn-ghost{background:var(--card);border-color:var(--line);color:var(--ink)}
+.trust-row{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:24px;color:var(--muted);font-weight:600;font-size:.94rem;list-style:none;padding:0}
+.trust-row li{display:flex;align-items:center;gap:7px}
+.trust-row svg{width:17px;height:17px;color:var(--gold);flex:none}
+
+.hero-art{position:relative;min-height:560px;border-radius:190px 190px 34px 34px;overflow:hidden;background:linear-gradient(180deg,#241611,#5b3423 58%,#d9b76d 58.2%,#c9932f);box-shadow:var(--shadow)}
+.hero-art::before{content:"";position:absolute;inset:18px;border:1px solid rgba(255,255,255,.34);border-radius:172px 172px 24px 24px;z-index:3;pointer-events:none}
+.sun{position:absolute;top:70px;inset-inline-start:60px;width:112px;height:112px;border-radius:50%;background:radial-gradient(circle,#fff2bd 0 34%,#e5b85c 36% 62%,rgba(229,184,92,.18) 64%)}
+.arch{position:absolute;bottom:118px;width:148px;height:300px;border:18px solid rgba(247,239,223,.92);border-bottom:0;border-radius:90px 90px 0 0}
+.a1{inset-inline-start:54px}
+.a2{inset-inline-start:202px;height:356px}
+.a3{inset-inline-end:48px;height:262px}
+.cup-scene{position:absolute;z-index:4;inset-inline:0;bottom:150px;display:grid;place-items:center;color:#f7efdf}
+.cup-scene svg{width:150px;height:150px;filter:drop-shadow(0 16px 24px rgba(0,0,0,.35))}
+.steam{animation:steam 3.2s ease-in-out infinite}
+.steam.s2{animation-delay:.7s}
+@keyframes steam{0%,100%{opacity:.35;transform:translateY(3px)}50%{opacity:.95;transform:translateY(-3px)}}
+.table-scene{position:absolute;z-index:5;inset-inline-start:50%;bottom:52px;transform:translateX(50%);width:min(80%,400px);padding:22px 24px;border-radius:26px;background:rgba(255,250,240,.96);color:#241611;text-align:center;box-shadow:0 18px 40px rgba(36,22,17,.28)}
+[dir="rtl"] .table-scene{transform:translateX(50%)}
+.table-scene strong{display:block;font-family:"El Messiri",serif;font-size:1.55rem;line-height:1.3}
+.table-scene span{color:#75665c;font-weight:600;font-size:.95rem}
+.floating-card{position:absolute;z-index:6;padding:12px 16px;border-radius:18px;background:rgba(255,250,240,.96);color:#241611;font-weight:700;box-shadow:0 14px 32px rgba(36,22,17,.25);line-height:1.45}
+.floating-card small{display:block;color:#75665c;font-weight:600;font-size:.8rem}
+.fc-menu{top:52px;inset-inline-end:32px;transform:rotate(-3deg)}
+.fc-order{bottom:262px;inset-inline-start:24px;transform:rotate(3deg);color:#b6532d}
+
+/* ---------- info strip ---------- */
+.info-strip{margin-top:-36px;position:relative;z-index:7}
+.info-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;overflow:hidden;background:var(--line);border:1px solid var(--line);border-radius:24px;box-shadow:0 16px 40px rgba(36,22,17,.10)}
+.info-item{padding:20px 22px;background:var(--paper)}
+.info-item b{display:flex;align-items:center;gap:8px;font-size:1.02rem}
+.info-item b svg{width:19px;height:19px;color:var(--clay);flex:none}
+.info-item span{color:var(--muted);font-weight:500;font-size:.92rem}
+
+/* ---------- sections ---------- */
+section{padding:84px 0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:36px}
+.kicker{color:var(--clay);font-weight:700}
+h2{margin:4px 0 8px;font-size:clamp(2rem,4vw,3.3rem);line-height:1.3;font-weight:700}
+.section-head p{margin:0;max-width:560px;color:var(--muted)}
+
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.service-card{position:relative;overflow:hidden;min-height:270px;padding:28px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);display:flex;flex-direction:column}
+.service-card::after{content:"";position:absolute;inset-inline-end:-46px;top:-46px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(229,184,92,.35),transparent 70%)}
+.icon-badge{width:62px;height:62px;display:grid;place-items:center;margin-bottom:20px;background:var(--sand);color:var(--clay);border-radius:20px 20px 20px 6px;position:relative;z-index:1}
+.icon-badge svg{width:31px;height:31px}
+.service-card h3{margin:0 0 8px;font-size:1.4rem}
+.service-card p{margin:0;color:var(--muted)}
+.service-note{margin-top:auto;padding-top:20px;font-weight:700;color:var(--clay)}
+
+/* ---------- menu ---------- */
+.menu-section{background:#241611;color:#f7efdf}
+.menu-section .kicker{color:#e5b85c}
+.menu-section .section-head p{color:rgba(247,239,223,.72)}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.tab{border:1px solid rgba(247,239,223,.28);background:transparent;color:#f7efdf;padding:10px 22px;min-height:48px;border-radius:999px;cursor:pointer;font-weight:700}
+.tab:hover{border-color:rgba(247,239,223,.6)}
+.tab[aria-selected="true"]{background:#e5b85c;color:#241611;border-color:#e5b85c}
+.menu-panel{display:none}
+.menu-panel.active{display:block;animation:panelIn .28s ease}
+@keyframes panelIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.menu-item{display:flex;align-items:center;gap:18px;padding:22px;border:1px dashed rgba(247,239,223,.30);border-radius:22px;background:rgba(255,255,255,.045)}
+.menu-item .grow{flex:1;min-width:0}
+.menu-item h3{margin:0 0 4px;font-size:1.18rem}
+.menu-item p{margin:0;color:rgba(247,239,223,.68)}
+.leader{flex:none;width:44px;border-bottom:2px dotted rgba(229,184,92,.55);align-self:center}
+.placeholder{color:#241611;background:#e5b85c;font-weight:700;white-space:nowrap;padding:5px 14px;border-radius:999px;font-size:.9rem}
+.menu-note{margin:24px 0 0;color:rgba(247,239,223,.78);font-weight:600;display:flex;gap:9px;align-items:flex-start}
+.menu-note svg{width:20px;height:20px;flex:none;color:#e5b85c;margin-top:4px}
+
+/* ---------- visit ---------- */
+.visit-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:18px;align-items:stretch}
+.visit-card,.map-card{border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
+.visit-card{padding:30px}
+.visit-card h3{margin:0 0 6px;font-size:1.45rem}
+.visit-card>p{margin:0;color:var(--muted)}
+.placeholder-box{display:flex;gap:14px;padding:18px;border-radius:20px;background:var(--sand);margin:16px 0 0;align-items:flex-start}
+.placeholder-box svg{width:24px;height:24px;flex:none;color:var(--clay);margin-top:3px}
+.placeholder-box p{margin:0;color:var(--ink-soft)}
+.placeholder-box strong{color:var(--ink)}
+.map-card{position:relative;overflow:hidden;min-height:480px;background:var(--map-bg)}
+.map-svg{position:absolute;inset:0;width:100%;height:100%}
+.map-svg .road{fill:none;stroke:var(--map-road);stroke-linecap:round}
+.map-svg .block{fill:var(--map-block);opacity:.55}
+.map-pin{position:absolute;z-index:2;inset-inline-start:50%;top:40%;transform:translate(50%,-100%);padding:14px 20px;border-radius:18px;background:#241611;color:#fffaf0;text-align:center;font-weight:700;line-height:1.5;box-shadow:0 16px 34px rgba(36,22,17,.35);white-space:nowrap}
+.map-pin small{display:block;color:#e5b85c;font-weight:600}
+.map-pin::after{content:"";position:absolute;inset-inline-start:50%;bottom:-9px;transform:translateX(50%) rotate(45deg);width:18px;height:18px;background:#241611;border-radius:3px}
+.map-tag{position:absolute;z-index:2;top:18px;inset-inline-start:18px;padding:6px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:.88rem;color:var(--ink-soft)}
+.map-action{position:absolute;z-index:3;inset-inline:22px;bottom:22px;display:flex;gap:10px}
+.map-action .btn{flex:1}
+
+/* ---------- order / cta ---------- */
+.order-wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;align-items:stretch}
+.cta{padding:50px;border-radius:36px;background:linear-gradient(135deg,var(--clay),var(--clay-deep));color:#fff;box-shadow:var(--shadow)}
+.cta .kicker{color:#f2d18a}
+.cta h2{color:#fff}
+.cta p{max-width:640px;color:rgba(255,255,255,.88);margin:0}
+.cta .btn-primary{background:#fff;color:#241611}
+.cta .btn-primary:hover{background:#f7efdf}
+.steps{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:12px}
+.steps li{display:flex;gap:13px;align-items:flex-start;color:rgba(255,255,255,.94);font-weight:600}
+.steps .num{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);font-weight:700}
+.qr-card{border:1px solid var(--line);border-radius:36px;background:var(--card);padding:34px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.qr-box{width:168px;height:168px;border:2px dashed var(--clay);border-radius:24px;display:grid;place-items:center;color:var(--clay);background:var(--sand)}
+.qr-box svg{width:74px;height:74px}
+.qr-card h3{margin:14px 0 4px;font-size:1.35rem}
+.qr-card p{margin:0;color:var(--muted);max-width:320px}
+
+footer{padding:36px 0 40px;color:var(--muted);font-weight:600;border-top:1px solid var(--line)}
+.footer-row{display:flex;justify-content:space-between;gap:14px 24px;flex-wrap:wrap}
+
+/* ---------- mobile action bar ---------- */
+.mobile-actions{
+  position:fixed;z-index:60;inset-inline:12px;
+  bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:none;grid-template-columns:1.3fr 1fr 1fr;gap:8px;padding:8px;border-radius:22px;
+  background:rgba(36,22,17,.95);box-shadow:0 18px 44px rgba(0,0,0,.35);
+}
+.mobile-actions a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:52px;border-radius:15px;color:#fff;font-weight:700}
+.mobile-actions svg{width:19px;height:19px}
+.mobile-actions .wa{background:#1fa855}
+.mobile-actions .alt{background:rgba(255,255,255,.12)}
+
+@media(max-width:1020px){
+  .services{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:920px){
+  .nav-links a:not(.nav-cta){display:none}
+  .hero-grid,.visit-grid,.order-wrap{grid-template-columns:1fr}
+  .info-grid{grid-template-columns:repeat(2,1fr)}
+  .menu-grid{grid-template-columns:1fr}
+  .section-head{display:block}
+  .section-head p{margin-top:8px}
+  .hero{padding-top:40px}
+  .cta{padding:38px 28px}
+}
+@media(max-width:620px){
+  .brand small{display:none}
+  h1{font-size:2.65rem}
+  .hero-actions .btn{flex:1 1 100%}
+  .hero-art{min-height:470px;border-radius:120px 120px 30px 30px}
+  .hero-art::before{border-radius:104px 104px 22px 22px}
+  .arch{width:104px;border-width:13px}
+  .a1{inset-inline-start:26px}
+  .a2{inset-inline-start:130px;height:320px}
+  .a3{inset-inline-end:20px;height:236px}
+  .sun{width:84px;height:84px;top:52px;inset-inline-start:38px}
+  .cup-scene{bottom:168px}
+  .cup-scene svg{width:112px;height:112px}
+  .fc-order{display:none}
+  .fc-menu{top:36px;inset-inline-end:20px}
+  .services{grid-template-columns:1fr}
+  .service-card{min-height:0}
+  .leader{display:none}
+  .menu-item{flex-wrap:wrap}
+  .map-action{flex-direction:column}
+  .map-card{min-height:440px}
+  section{padding:60px 0}
+  .mobile-actions{display:grid}
+  footer{padding-bottom:118px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .steam,.menu-panel.active{animation:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="ستريك كافيه — أعلى الصفحة">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v6a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5V9Z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7.5 2.5c0 1.2-1 1.6-1 2.8M11.5 2.5c0 1.2-1 1.6-1 2.8"/></svg>
+      </span>
+      <span>ستريك كافيه<small>نموذج موقع للمعاينة</small></span>
+    </a>
+    <nav class="nav-links" aria-label="أقسام الصفحة">
+      <a href="#sections">الأقسام</a>
+      <a href="#menu">المنيو</a>
+      <a href="#visit">الموقع والتواصل</a>
+      <a class="nav-cta" href="#order">اطلب واتساب</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- hero -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">نموذج أولي باسم ستريك كافيه</span>
+        <h1>ستريك كافيه،<br><span class="accent">قهوتك في صفحة واحدة.</span></h1>
+        <p class="lead">تصوّر لموقع يجمع أقسام القهوة والمشروبات والحلويات والمنيو والطلب عبر واتساب والموقع، حتى يصل العميل لما يحتاجه دون بحث طويل.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#order">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+            اطلب عبر واتساب
+          </a>
+          <a class="btn btn-dark" href="#menu">شوف أقسام المنيو</a>
+          <a class="btn btn-ghost" href="#visit">الموقع وساعات العمل</a>
+        </div>
+        <ul class="trust-row">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>منيو واضح بأقسام</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>طلب سريع بزر واحد</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>الموقع والتواصل في مكان واحد</li>
+        </ul>
+      </div>
+
+      <div class="hero-art" role="img" aria-label="رسم توضيحي لأقواس كافيه وكوب قهوة وقت الغروب، وصور الكافيه الفعلية تُضاف من العميل">
+        <div class="sun" aria-hidden="true"></div>
+        <div class="arch a1" aria-hidden="true"></div>
+        <div class="arch a2" aria-hidden="true"></div>
+        <div class="arch a3" aria-hidden="true"></div>
+        <div class="cup-scene" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+            <path class="steam" d="M8 2.2c0 1.5-1.2 2-1.2 3.5"/>
+            <path class="steam s2" d="M12 2.2c0 1.5-1.2 2-1.2 3.5"/>
+            <path d="M4 9.5h13V15a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9.5Z"/>
+            <path d="M17 10.5h1.4a2.6 2.6 0 0 1 0 5.2H17"/>
+            <path d="M3 21.8h15"/>
+          </svg>
+        </div>
+        <div class="floating-card fc-menu"><small>المنيو والأسعار</small>تُضاف من عندكم</div>
+        <div class="floating-card fc-order"><small>الطلب</small>عبر واتساب</div>
+        <div class="table-scene">
+          <strong>ستريك كافيه</strong>
+          <span>الأصناف والصور والعروض تُضاف بعد اعتمادها من عندكم</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- info strip -->
+  <div class="wrap info-strip">
+    <div class="info-grid">
+      <div class="info-item">
+        <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg>الطلب</b>
+        <span>رابط واتساب يُضاف من عندكم</span>
+      </div>
+      <div class="info-item">
+        <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>المنيو</b>
+        <span>الأصناف والأسعار تُضاف من عندكم</span>
+      </div>
+      <div class="info-item">
+        <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>الموقع</b>
+        <span>رابط الخريطة يُضاف من عندكم</span>
+      </div>
+      <div class="info-item">
+        <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>ساعات العمل</b>
+        <span>تُضاف من عندكم</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- sections -->
+  <section id="sections">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">أقسام مقترحة</span>
+          <h2>كل ما يحتاجه عميل الكافيه</h2>
+        </div>
+        <p>أقسام تصوّر أولي فقط، وتُعدَّل بحسب منيو ستريك كافيه وخدماته الفعلية بعد إرسال المعلومات.</p>
+      </div>
+      <div class="services">
+        <article class="service-card">
+          <div class="icon-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v6a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5V9Z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7.5 2.5c0 1.2-1 1.6-1 2.8M11.5 2.5c0 1.2-1 1.6-1 2.8"/></svg>
+          </div>
+          <h3>القهوة الساخنة</h3>
+          <p>قسم لمشروبات القهوة الساخنة، مع وصف مختصر لكل صنف وخياراته إن وجدت.</p>
+          <div class="service-note">الأصناف والأسعار تُضاف من عندكم</div>
+        </article>
+        <article class="service-card">
+          <div class="icon-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l-1.6 17a2 2 0 0 1-2 1.8H9.6a2 2 0 0 1-2-1.8L6 3Z"/><path d="M6.7 9h10.6"/><path d="m13 3 1.8-1.6"/></svg>
+          </div>
+          <h3>المشروبات الباردة</h3>
+          <p>قسم للقهوة الباردة والمشروبات المنعشة، مرتبة بحيث يصل لها العميل بسرعة.</p>
+          <div class="service-note">الأصناف والأسعار تُضاف من عندكم</div>
+        </article>
+        <article class="service-card">
+          <div class="icon-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16"/><path d="M5 21v-6.5A2.5 2.5 0 0 1 7.5 12h9A2.5 2.5 0 0 1 19 14.5V21"/><path d="M5 16c1.8 1.4 3.2 1.4 4.7 0s3-1.4 4.6 0 3 1.4 4.7 0"/><path d="M12 12V8.5"/><circle cx="12" cy="6" r="1.8"/></svg>
+          </div>
+          <h3>الحلويات</h3>
+          <p>قسم للحلويات والمخبوزات أو الأصناف المرافقة للقهوة، بحسب المتوفر فعليًا.</p>
+          <div class="service-note">الأصناف والأسعار تُضاف من عندكم</div>
+        </article>
+        <article class="service-card">
+          <div class="icon-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg>
+          </div>
+          <h3>الطلب عبر واتساب</h3>
+          <p>زر واضح يفتح محادثة طلب جاهزة، مع الاستلام أو التوصيل إن كانت الخدمة متوفرة.</p>
+          <div class="service-note">رقم واتساب يُضاف من عندكم</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- menu -->
+  <section class="menu-section" id="menu">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">المنيو المقترح</span>
+          <h2>أقسام جاهزة لاستقبال منيوكم</h2>
+        </div>
+        <p>لم نضع أصنافًا أو أسعارًا من عندنا. كل خانة مكان مخصص لمعلومة ترسلونها وتعتمدونها، وجرّبوا التنقل بين التبويبات.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="أقسام المنيو">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="panel-coffee" id="tab-coffee" data-tab="coffee">القهوة الساخنة</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel-cold" id="tab-cold" data-tab="cold" tabindex="-1">المشروبات الباردة</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel-sweets" id="tab-sweets" data-tab="sweets" tabindex="-1">الحلويات</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel-order" id="tab-order" data-tab="order" tabindex="-1">الطلب</button>
+      </div>
+
+      <div class="menu-panel active" id="panel-coffee" role="tabpanel" aria-labelledby="tab-coffee" tabindex="0">
+        <div class="menu-grid">
+          <article class="menu-item"><div class="grow"><h3>أصناف القهوة الساخنة</h3><p>أسماء المشروبات ووصف مختصر لكل صنف.</p></div><span class="leader" aria-hidden="true"></span><span class="placeholder">تُضاف من عندكم</span></article>
+          <article class="menu-item"><div class="grow"><h3>خيارات الحجم والإضافات</h3><p>الأحجام وأنواع الحليب والإضافات إن وجدت.</p></div><span class="leader" aria-hidden="true"></span><span class="placeholder">تُضاف من عندكم</span></article>
+          <article class="menu-item"><div class="grow"><h3>صور الأصناف</h3><p>صور مشروباتكم الفعلية كما تُقدَّم للعميل.</p></div><span class="leader" aria-hidden="true"></span><span class="placeholder">تُضاف من عندكم</span></article>
+          <article class="menu-item"><div class="grow"><h3>أسعار القهوة</h3><p>سعر كل صنف كما هو معتمد عندكم.</p></div><span class="leader" aria-hidden="true"></span><span class="placeholder">تُضاف من عندكم</span></article>
+        </div>
+      </div>
+
+      <div class="menu-panel" id="panel-cold" role="tabpanel" aria-labelledby="tab-cold" tabindex="0" hidden>
+        <div class="menu-grid">
+          <article class="menu-item"><div class="grow"><h3>أصناف المشروبات الباردة</h3><p>القهوة الباردة والمشروبات المنعشة المتوفرة عندكم.</p></div><span class="leader" aria-hidden="true"></span><span class="placeholder">تُضاف من عندكم</span></article>
+          <article class="menu-item"><div class="grow"><h3>خيارات الحجم والإضافات</h3><p>الأحجام ومستوى الحلاوة والإضافات إن وجدت.</p></div><span class="leader" aria-hidden="true"></span><span class="placeholder">تُضاف من عندكم</span></article>
+          <article class="menu-item"><div class="grow"><h3>صور الأصناف</h3><p>صور مشروباتكم الفعلية كما تُقدَّم للعميل.</p></div><span class="leader" aria-hidden="true"></span><span class="placeholder">تُضاف من عندكم</span></article>
+          <article class="menu-item"><div class="grow"><h3>أسعار المشروبات الباردة</h3><p>سعر كل صنف كما هو معتمد عندكم.</p></div><span class="leader" aria-hidden="true"></span><span class="placeholder">تُضاف من عندكم</span></article>
+        </div>
+      </div>
+
+      <div class="menu-panel" id="panel-sweets" role="tabpanel" aria-labelledby="tab-sweets" tabindex="0" hidden>
+        <div class="menu-grid">
+          <article class="menu-item"><div class="grow"><h3>أصناف الحلويات</h3><p>أسماء الحلويات والمخبوزات المتوفرة ووصفها.</p></div><span class="leader" aria-hidden="true"></span><span class="placeholder">تُضاف من عندكم</span></article>
+          <article class="menu-item"><div class="grow"><h3>أصناف مرافقة للقهوة</h3><p>ما يُقدَّم مع القهوة بحسب المتوفر فعليًا عندكم.</p></div><span class="leader" aria-hidden="true"></span><span class="placeholder">تُضاف من عندكم</span></article>
+          <article class="menu-item"><div class="grow"><h3>صور الحلويات</h3><p>صور أصنافكم الفعلية كما تُقدَّم للعميل.</p></div><span class="leader" aria-hidden="true"></span><span class="placeholder">تُضاف من عندكم</span></article>
+          <article class="menu-item"><div class="grow"><h3>أسعار الحلويات</h3><p>سعر كل صنف أو قطعة كما هو معتمد عندكم.</p></div><span class="leader" aria-hidden="true"></span><span class="placeholder">تُضاف من عندكم</span></article>
+        </div>
+      </div>
+
+      <div class="menu-panel" id="panel-order" role="tabpanel" aria-labelledby="tab-order" tabindex="0" hidden>
+        <div class="menu-grid">
+          <article class="menu-item"><div class="grow"><h3>طلب واتساب</h3><p>زر يفتح محادثة برقم الطلبات المعتمد عندكم، مع نص طلب جاهز.</p></div><span class="leader" aria-hidden="true"></span><span class="placeholder">يُضاف من عندكم</span></article>
+          <article class="menu-item"><div class="grow"><h3>طريقة الاستلام</h3><p>الاستلام من الفرع أو التوصيل، بحسب الخدمة المتوفرة فعليًا.</p></div><span class="leader" aria-hidden="true"></span><span class="placeholder">تُضاف من عندكم</span></article>
+          <article class="menu-item"><div class="grow"><h3>أوقات استقبال الطلبات</h3><p>الأوقات التي تستقبلون فيها طلبات واتساب.</p></div><span class="leader" aria-hidden="true"></span><span class="placeholder">تُضاف من عندكم</span></article>
+          <article class="menu-item"><div class="grow"><h3>العروض</h3><p>عروضكم الحالية إن رغبتم بعرضها في الموقع.</p></div><span class="leader" aria-hidden="true"></span><span class="placeholder">تُضاف من عندكم</span></article>
+        </div>
+      </div>
+
+      <p class="menu-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+        <span>المنيو والأسعار تُضاف من عندكم، ولا تُنشر أي معلومة قبل اعتمادها من ستريك كافيه.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- visit -->
+  <section id="visit">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">الموقع والتواصل</span>
+          <h2>مكان واحد للوصول والطلب</h2>
+        </div>
+        <p>تُستبدل الخانات التالية بمعلومات ستريك كافيه المؤكدة فقط، والخريطة هنا توضيحية دون موقع فعلي.</p>
+      </div>
+      <div class="visit-grid">
+        <article class="visit-card">
+          <h3>معلومات تُضاف من عندكم</h3>
+          <p>هذه الخانات جاهزة في التصميم، وتُملأ بمعلوماتكم المعتمدة عند تنفيذ الموقع الفعلي.</p>
+          <div class="placeholder-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+            <p><strong>ساعات العمل</strong><br>تُضاف من عندكم، لكل يوم إن اختلفت.</p>
+          </div>
+          <div class="placeholder-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+            <p><strong>العنوان</strong><br>يُضاف من عندكم، مع رابط خرائط جوجل يفتح الاتجاهات مباشرة.</p>
+          </div>
+          <div class="placeholder-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></svg>
+            <p><strong>التواصل</strong><br>رقم واتساب وحساب إنستغرام يُضافان من عندكم.</p>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#order">واتساب — يُضاف الرقم من عندكم</a>
+            <a class="btn btn-ghost" href="#visit">إنستغرام — يُضاف الحساب من عندكم</a>
+          </div>
+        </article>
+
+        <article class="map-card" aria-label="خريطة توضيحية دون موقع فعلي، وموقع ستريك كافيه يُضاف من العميل">
+          <svg class="map-svg" viewBox="0 0 800 560" preserveAspectRatio="none" aria-hidden="true">
+            <rect width="800" height="560" fill="var(--map-bg)"/>
+            <rect class="block" x="60" y="50" width="180" height="120" rx="18"/>
+            <rect class="block" x="560" y="60" width="190" height="130" rx="18"/>
+            <rect class="block" x="90" y="330" width="200" height="140" rx="18"/>
+            <rect class="block" x="580" y="350" width="170" height="130" rx="18"/>
+            <path class="road" d="M-40 430 C160 360 250 470 420 390 S690 250 850 310" stroke-width="54"/>
+            <path class="road" d="M90 -30 C150 150 90 300 190 590" stroke-width="42"/>
+            <path class="road" d="M520 -40 C470 140 610 260 560 600" stroke-width="38"/>
+            <path class="road" d="M-30 150 C220 200 480 120 830 190" stroke-width="30"/>
+          </svg>
+          <span class="map-tag">خريطة توضيحية</span>
+          <div class="map-pin">ستريك كافيه<small>الموقع يُضاف من عندكم</small></div>
+          <div class="map-action">
+            <a class="btn btn-dark" href="#visit">رابط الخريطة يُضاف من عندكم</a>
+            <a class="btn btn-ghost" href="#order">اطلب عبر واتساب</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- order -->
+  <section id="order" style="padding-top:8px">
+    <div class="wrap order-wrap">
+      <div class="cta">
+        <span class="kicker">الخطوة التالية</span>
+        <h2>أرسلوا المنيو والصور ومعلومات التواصل، ونحوّل هذا النموذج لموقعكم الفعلي.</h2>
+        <p>هذا تصوّر أولي فقط، دون أسعار أو عنوان أو رقم أو ساعات عمل من عندنا. كل معلومة نهائية تأتي من ستريك كافيه وتُعتمد قبل النشر، وهكذا سيطلب عميلكم:</p>
+        <ol class="steps">
+          <li><span class="num">١</span><span>يتصفح المنيو بأقسامه ويشوف الأسعار المعتمدة من عندكم.</span></li>
+          <li><span class="num">٢</span><span>يضغط زر واتساب فيفتح محادثة برقم الطلبات الذي تضيفونه.</span></li>
+          <li><span class="num">٣</span><span>يستلم طلبه بالطريقة المتوفرة عندكم فعليًا.</span></li>
+        </ol>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#menu">راجعوا أقسام المنيو</a>
+        </div>
+      </div>
+      <div class="qr-card">
+        <div class="qr-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg>
+        </div>
+        <h3>رمز QR للطاولات والكاشير</h3>
+        <p>يُولَّد من رابط الموقع النهائي بعد اعتماده، فيمسحه العميل ويفتح المنيو مباشرة. لا يوجد رمز فعلي في هذا النموذج.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <span>© <span id="year">2026</span> ستريك كافيه — نموذج للمعاينة</span>
+    <span>المنيو والأسعار والموقع وساعات العمل تُضاف من عندكم.</span>
+  </div>
+</footer>
+
+<nav class="mobile-actions" aria-label="إجراءات سريعة">
+  <a class="wa" href="#order">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+    واتساب
+  </a>
+  <a class="alt" href="#menu">المنيو</a>
+  <a class="alt" href="#visit">الموقع</a>
+</nav>
+
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-tab]'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.menu-panel'));
+
+  function activateTab(tab, focus) {
+    tabs.forEach(function (t) {
+      var selected = t === tab;
+      t.setAttribute('aria-selected', String(selected));
+      t.tabIndex = selected ? 0 : -1;
+    });
+    panels.forEach(function (p) {
+      var active = p.id === 'panel-' + tab.getAttribute('data-tab');
+      p.classList.toggle('active', active);
+      p.hidden = !active;
+    });
+    if (focus) tab.focus();
+  }
+
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { activateTab(tab, false); });
+    tab.addEventListener('keydown', function (e) {
+      var next = null;
+      /* RTL: ArrowLeft moves to the next tab visually */
+      if (e.key === 'ArrowLeft') next = tabs[(i + 1) % tabs.length];
+      else if (e.key === 'ArrowRight') next = tabs[(i - 1 + tabs.length) % tabs.length];
+      else if (e.key === 'Home') next = tabs[0];
+      else if (e.key === 'End') next = tabs[tabs.length - 1];
+      if (next) { e.preventDefault(); activateTab(next, true); }
+    });
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

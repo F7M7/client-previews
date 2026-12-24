@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<meta name="description" content="نموذج موقع روعة الحلويات: حلويات شرقية وغربية وكيك ومناسبات وطلب عبر واتساب والموقع.">
+<title>روعة الحلويات | نموذج موقع</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#431423; --plum:#5e1a30; --rose:#b83a5e; --rose-soft:#f6d9e0;
+  --gold:#b8862b; --gold-2:#dcb45e; --pistachio:#5f7d4a;
+  --bg:#fdf6f3; --bg-2:#f9ece7; --paper:#fffdfb; --muted:#7d5f68;
+  --line:rgba(67,20,35,.14); --shadow:0 24px 70px rgba(67,20,35,.18);
+  --dark-section:#38101e; --dark-ink:#fbeef1;
+  --radius:28px; --max:1180px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ink:#f7e6eb; --plum:#e8a7ba; --rose:#e56b8d; --rose-soft:#4a2231;
+    --gold:#dcb45e; --gold-2:#dcb45e; --pistachio:#9dbb86;
+    --bg:#1d0c12; --bg-2:#261019; --paper:#2b131d; --muted:#c4a3ad;
+    --line:rgba(247,230,235,.16); --shadow:0 24px 70px rgba(0,0,0,.5);
+    --dark-section:#140710; --dark-ink:#fbeef1;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink);
+  background:
+    radial-gradient(circle at 90% 0%, rgba(184,58,94,.14), transparent 30rem),
+    radial-gradient(circle at 5% 30%, rgba(220,180,94,.16), transparent 26rem),
+    linear-gradient(180deg, var(--bg), var(--bg-2));
+  font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+  line-height:1.75; overflow-x:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;min-height:44px}
+.wrap{width:min(var(--max),calc(100% - 32px));margin-inline:auto}
+h1,h2,.brand-name,.table-scene strong{font-family:"Aref Ruqaa","IBM Plex Sans Arabic",serif;font-weight:700}
+
+/* Top bar */
+.topbar{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:color-mix(in srgb, var(--paper) 88%, transparent);border-bottom:1px solid var(--line)}
+.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:46px;height:46px;display:grid;place-items:center;color:#fff;background:linear-gradient(150deg,var(--rose),var(--plum));border-radius:50% 50% 50% 8px;flex:none}
+.brand-name{font-size:1.35rem;line-height:1.3;display:block}
+.brand small{display:block;color:var(--muted);font-size:.74rem;font-weight:700;line-height:1.2}
+.nav-links{display:flex;align-items:center;gap:22px;font-weight:800}
+.nav-links a{padding:8px 2px}
+.nav-cta{padding:10px 18px !important;border-radius:999px;background:var(--ink);color:var(--bg)}
+
+/* Hero */
+.hero{padding:54px 0 72px}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:42px;align-items:center}
+.eyebrow{display:inline-flex;padding:7px 14px;border:1px solid color-mix(in srgb, var(--rose) 35%, transparent);border-radius:999px;background:color-mix(in srgb, var(--paper) 65%, transparent);color:var(--rose);font-weight:800;font-size:.9rem}
+h1{margin:18px 0 14px;font-size:clamp(2.7rem,6vw,5.2rem);line-height:1.35}
+h1 .accent{color:var(--rose)}
+.lead{max-width:640px;color:var(--muted);font-size:clamp(1.05rem,2vw,1.25rem);margin:0}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 24px;border-radius:16px;font-weight:800;text-align:center}
+.btn-primary{background:#1fa855;color:#fff}
+.btn-dark{background:var(--ink);color:var(--bg)}
+.btn-ghost{background:color-mix(in srgb, var(--paper) 70%, transparent);border:1px solid var(--line);color:var(--ink)}
+.trust-row{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:24px;color:var(--muted);font-weight:700;font-size:.94rem}
+.trust-row span::before{content:"✓";color:var(--gold);margin-left:6px;font-weight:800}
+
+.hero-art{position:relative;min-height:560px;border-radius:200px 200px 34px 34px;overflow:hidden;background:linear-gradient(180deg,#5e1a30,#7c2440 56%,#e9c98a 56.2%,#dcb45e);box-shadow:var(--shadow)}
+.hero-art::before{content:"";position:absolute;inset:18px;border:1px solid rgba(255,255,255,.35);border-radius:184px 184px 24px 24px;z-index:3;pointer-events:none}
+.moon{position:absolute;top:66px;right:60px;width:104px;height:104px;border-radius:50%;background:radial-gradient(circle,#fff6d8 0 34%,#dcb45e 36% 62%,rgba(220,180,94,.18) 64%)}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.5) 1.6px,transparent 1.7px);background-size:54px 54px;opacity:.35}
+.cloche{position:absolute;z-index:4;right:50%;bottom:150px;transform:translateX(50%);width:min(72%,360px)}
+.table-scene{position:absolute;z-index:5;right:50%;bottom:52px;transform:translateX(50%);width:min(82%,400px);padding:20px 24px;border-radius:26px;background:rgba(255,253,251,.96);color:#431423;text-align:center}
+.table-scene strong{display:block;font-size:1.7rem;line-height:1.4}
+.table-scene span{color:#7d5f68;font-weight:700;font-size:.95rem}
+.floating-card{position:absolute;z-index:6;padding:12px 16px;border-radius:18px;background:rgba(255,253,251,.97);color:#431423;font-weight:800;box-shadow:0 14px 34px rgba(56,16,30,.25)}
+.floating-card small{display:block;color:#7d5f68;font-weight:700}
+.fc-menu{top:56px;left:30px;transform:rotate(-3deg)}
+.fc-occasion{bottom:300px;right:24px;transform:rotate(3deg);color:#b83a5e}
+
+/* Info strip */
+.info-strip{margin-top:-34px;position:relative;z-index:7}
+.info-grid{display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:24px}
+.info-item{padding:22px;border-left:1px solid var(--line)}
+.info-item:last-child{border-left:0}
+.info-item b{display:block}
+.info-item span{color:var(--muted);font-weight:700;font-size:.92rem}
+
+section{padding:80px 0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:34px}
+.kicker{color:var(--rose);font-weight:800}
+h2{margin:4px 0 8px;font-size:clamp(2.1rem,4vw,3.3rem);line-height:1.45}
+.section-head p{margin:0;max-width:560px;color:var(--muted)}
+
+/* Category cards */
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.service-card{position:relative;overflow:hidden;min-height:280px;padding:28px;background:color-mix(in srgb, var(--paper) 88%, transparent);border:1px solid var(--line);border-radius:var(--radius)}
+.service-card::after{content:"";position:absolute;left:-46px;bottom:-46px;width:130px;height:130px;border-radius:50%;background:var(--rose-soft);opacity:.55}
+.icon-badge{position:relative;z-index:1;width:62px;height:62px;display:grid;place-items:center;margin-bottom:20px;background:var(--rose-soft);color:var(--rose);border-radius:50% 50% 50% 8px}
+.service-card h3{position:relative;z-index:1;margin:0 0 8px;font-size:1.4rem}
+.service-card p{position:relative;z-index:1;margin:0;color:var(--muted)}
+.service-note{position:relative;z-index:1;margin-top:20px;font-weight:800;color:var(--rose)}
+
+/* Menu */
+.menu-section{background:var(--dark-section);color:var(--dark-ink)}
+.menu-section .section-head p{color:rgba(251,238,241,.72)}
+.menu-section .kicker{color:var(--gold-2)}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.tab{border:1px solid rgba(251,238,241,.28);background:transparent;color:var(--dark-ink);padding:10px 20px;border-radius:999px;cursor:pointer;font-weight:800}
+.tab[aria-selected="true"]{background:var(--gold-2);color:#38101e;border-color:transparent}
+.menu-panel{display:none}
+.menu-panel.active{display:block}
+.menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.menu-item{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px;border:1px dashed rgba(251,238,241,.3);border-radius:22px;background:rgba(255,255,255,.045)}
+.menu-item h3{margin:0 0 4px;font-size:1.12rem}
+.menu-item p{margin:0;color:rgba(251,238,241,.68);font-size:.95rem}
+.price-slot{flex:none;padding:8px 16px;border:1px dashed rgba(220,180,94,.55);border-radius:999px;color:var(--gold-2);font-weight:800;white-space:nowrap;font-size:.92rem}
+.menu-note{color:rgba(251,238,241,.75);font-weight:700;margin:22px 0 0}
+
+/* Order steps + QR */
+.steps-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:stretch}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.step{padding:26px;background:color-mix(in srgb, var(--paper) 88%, transparent);border:1px solid var(--line);border-radius:var(--radius)}
+.step-num{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--rose);color:#fff;font-weight:800;font-size:1.15rem;margin-bottom:16px}
+.step h3{margin:0 0 6px;font-size:1.2rem}
+.step p{margin:0;color:var(--muted)}
+.qr-card{padding:30px;border-radius:var(--radius);background:linear-gradient(160deg,var(--plum),#38101e);color:#fbeef1;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.qr-card h3{margin:0;font-size:1.35rem}
+.qr-card p{margin:0;color:rgba(251,238,241,.78);max-width:340px}
+.qr-frame{margin:18px 0 8px;padding:18px;background:#fffdfb;border-radius:22px}
+.qr-frame svg{display:block}
+.qr-caption{font-weight:800;color:var(--gold-2);font-size:.92rem}
+
+/* Visit */
+.visit-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:18px}
+.visit-card,.map-card{border:1px solid var(--line);border-radius:var(--radius);background:color-mix(in srgb, var(--paper) 90%, transparent)}
+.visit-card{padding:30px}
+.visit-card h3{margin-top:0;font-size:1.35rem}
+.placeholder-box{padding:18px;border-radius:20px;background:var(--rose-soft);margin:14px 0}
+.placeholder-box p{margin:0}
+.map-card{position:relative;overflow:hidden;min-height:470px;background:#efdfd2}
+.map-svg{position:absolute;inset:0;width:100%;height:100%}
+.map-pin{position:absolute;z-index:2;right:50%;top:42%;transform:translate(50%,-50%);padding:14px 20px;border-radius:18px;background:#38101e;color:#fbeef1;text-align:center;font-weight:800}
+.map-pin small{color:rgba(251,238,241,.75);font-weight:700}
+.map-action{position:absolute;z-index:3;right:22px;bottom:22px;left:22px;display:flex;gap:10px}
+.map-action .btn{flex:1}
+.map-action .btn-dark{background:#38101e;color:#fbeef1}
+.map-action .btn-ghost{background:rgba(255,253,251,.92);color:#431423}
+
+/* CTA */
+.cta{padding:54px;border-radius:36px;background:linear-gradient(135deg,var(--rose),#7c2440);color:#fff;box-shadow:var(--shadow)}
+.cta .kicker{color:#f6d9a8}
+.cta p{max-width:680px;color:rgba(255,255,255,.88)}
+.cta .btn-primary{background:#fff;color:#5e1a30}
+
+footer{padding:34px 0 110px;color:var(--muted);font-weight:700}
+.footer-row{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+
+.mobile-actions{position:fixed;z-index:60;right:12px;left:12px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));display:none;grid-template-columns:1.25fr 1fr 1fr;gap:8px;padding:8px;border-radius:22px;background:rgba(56,16,30,.95)}
+.mobile-actions a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:15px;color:#fff;font-weight:800}
+.mobile-actions .wa{background:#1fa855}
+.mobile-actions .alt{background:rgba(255,255,255,.12)}
+
+@media(max-width:1020px){
+  .services{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:920px){
+  .nav-links a:not(.nav-cta){display:none}
+  .hero-grid,.visit-grid,.steps-grid{grid-template-columns:1fr}
+  .info-grid{grid-template-columns:repeat(2,1fr)}
+  .info-item:nth-child(2){border-left:0}
+  .info-item:nth-child(1),.info-item:nth-child(2){border-bottom:1px solid var(--line)}
+  .menu-grid{grid-template-columns:1fr}
+  .section-head{display:block}
+  .cta{padding:36px 26px}
+  section{padding:60px 0}
+}
+@media(max-width:620px){
+  .brand small{display:none}
+  .brand-name{font-size:1.15rem}
+  h1{font-size:2.6rem}
+  .hero{padding:36px 0 64px}
+  .hero-actions .btn{flex:1 1 100%}
+  .hero-art{min-height:480px}
+  .fc-occasion{bottom:320px}
+  .services,.steps{grid-template-columns:1fr}
+  .service-card{min-height:0}
+  .menu-item{flex-direction:column;align-items:flex-start;gap:12px}
+  .map-action{flex-direction:column}
+  .mobile-actions{display:grid}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap nav">
+  <a class="brand" href="#top">
+    <span class="brand-mark" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20h16"/><path d="M5 20a7 7 0 0 1 14 0"/><circle cx="12" cy="10" r="1.6" fill="currentColor" stroke="none"/><path d="M12 11.6V13"/></svg>
+    </span>
+    <span><span class="brand-name">روعة الحلويات</span><small>نموذج موقع للمعاينة</small></span>
+  </a>
+  <nav class="nav-links" aria-label="أقسام الصفحة">
+    <a href="#sections">الأقسام</a>
+    <a href="#menu">المنيو</a>
+    <a href="#steps">خطوات الطلب</a>
+    <a href="#visit">الموقع</a>
+    <a class="nav-cta" href="#order">اطلب واتساب</a>
+  </nav>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap hero-grid">
+  <div>
+    <span class="eyebrow">نموذج أولي باسم روعة الحلويات</span>
+    <h1>روعة الحلويات، <span class="accent">حلاك في صفحة واحدة.</span></h1>
+    <p class="lead">تصور لموقع يجمع أقسام الحلويات الشرقية والغربية والكيك وطلبات المناسبات، مع المنيو والطلب عبر واتساب والموقع، حتى يصل العميل لما يحتاجه دون بحث طويل.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#order">اطلب عبر واتساب</a>
+      <a class="btn btn-dark" href="#menu">شوف أقسام المنيو</a>
+      <a class="btn btn-ghost" href="#visit">الموقع وساعات العمل</a>
+    </div>
+    <div class="trust-row"><span>منيو واضح</span><span>طلب سريع</span><span>طلبات مناسبات</span></div>
+  </div>
+  <div class="hero-art" role="img" aria-label="رسم توضيحي لصحن حلويات مغطى بقبة">
+    <div class="dots"></div><div class="moon"></div>
+    <svg class="cloche" viewBox="0 0 360 210" aria-hidden="true">
+      <ellipse cx="180" cy="188" rx="168" ry="16" fill="#b8862b"/>
+      <ellipse cx="180" cy="180" rx="150" ry="13" fill="#dcb45e"/>
+      <path d="M52 178a128 118 0 0 1 256 0Z" fill="#fffdfb" opacity=".94"/>
+      <path d="M84 150a104 92 0 0 1 60-78" fill="none" stroke="#f6d9e0" stroke-width="13" stroke-linecap="round"/>
+      <rect x="172" y="44" width="16" height="18" rx="6" fill="#b8862b"/>
+      <circle cx="180" cy="38" r="13" fill="#b83a5e"/>
+      <circle cx="180" cy="38" r="5" fill="#e56b8d"/>
+    </svg>
+    <div class="floating-card fc-menu"><small>المنيو</small>يُضاف من عندكم</div>
+    <div class="floating-card fc-occasion"><small>المناسبات</small>طلب خاص</div>
+    <div class="table-scene"><strong>روعة الحلويات</strong><span>الأصناف والصور والعروض تُضاف بعد اعتمادها من عندكم</span></div>
+  </div>
+</div></div>
+
+<div class="wrap info-strip"><div class="info-grid">
+  <div class="info-item"><b>الطلب</b><span>رابط واتساب يُضاف من عندكم</span></div>
+  <div class="info-item"><b>المنيو</b><span>الأصناف والأسعار تُضاف من عندكم</span></div>
+  <div class="info-item"><b>الموقع</b><span>رابط الخريطة يُضاف من عندكم</span></div>
+  <div class="info-item"><b>ساعات العمل</b><span>تُضاف من عندكم</span></div>
+</div></div>
+
+<section id="sections"><div class="wrap">
+  <div class="section-head">
+    <div><span class="kicker">أقسام مقترحة</span><h2>كل ما يحتاجه عميل الحلويات</h2></div>
+    <p>أقسام تصور أولي فقط، وتُعدّل بحسب أصناف روعة الحلويات وخدماتها الفعلية بعد إرسال المعلومات.</p>
+  </div>
+  <div class="services">
+    <article class="service-card">
+      <div class="icon-badge" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3 21 12 12 21 3 12Z"/><path d="M12 8.2 15.8 12 12 15.8 8.2 12Z"/></svg></div>
+      <h3>حلويات شرقية</h3>
+      <p>قسم لأصنافكم الشرقية بالأحجام والعلب المتوفرة، مع وصف مختصر لكل صنف.</p>
+      <div class="service-note">الأصناف والأسعار تُضاف من عندكم</div>
+    </article>
+    <article class="service-card">
+      <div class="icon-badge" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21h14"/><path d="M6 21v-6a6 6 0 0 1 12 0v6"/><path d="M6 17c1.5 1.4 3 1.4 4.5 0s3-1.4 4.5 0 2 1.2 3 .6"/><circle cx="12" cy="6" r="1.8"/></svg></div>
+      <h3>حلويات غربية</h3>
+      <p>قسم لأصنافكم الغربية، بالقطعة أو العلبة بحسب المتوفر فعليًا عندكم.</p>
+      <div class="service-note">الأصناف والأسعار تُضاف من عندكم</div>
+    </article>
+    <article class="service-card">
+      <div class="icon-badge" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16"/><path d="M5 21v-5h14v5"/><path d="M5 16c1.6 1.5 3.2 1.5 4.7 0s3.1-1.5 4.6 0 3.1 1.5 4.7 0"/><path d="M8 11V8h8v3"/><path d="M12 8V5"/><circle cx="12" cy="3.6" r="1.2"/></svg></div>
+      <h3>كيك</h3>
+      <p>قسم للكيك الجاهز وكيك الطلب الخاص، مع الأحجام وخيارات التزيين إن وجدت.</p>
+      <div class="service-note">الأصناف والأسعار تُضاف من عندكم</div>
+    </article>
+    <article class="service-card">
+      <div class="icon-badge" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M12 10v10M4 14.5h16"/><path d="M12 10c-4.5 0-5.5-4.5-3-5.5C11.5 3.5 12 7 12 10Zm0 0c4.5 0 5.5-4.5 3-5.5C12.5 3.5 12 7 12 10Z"/></svg></div>
+      <h3>مناسبات وضيافة</h3>
+      <p>قسم لطلبات المناسبات والضيافة والتغليف الخاص، بحسب ما تقدمونه فعليًا.</p>
+      <div class="service-note">التفاصيل والأسعار تُضاف من عندكم</div>
+    </article>
+  </div>
+</div></section>
+
+<section class="menu-section" id="menu"><div class="wrap">
+  <div class="section-head">
+    <div><span class="kicker">المنيو المقترح</span><h2>أقسام جاهزة لاستقبال منيوكم</h2></div>
+    <p>لم نضع أصنافًا أو أسعارًا من عندنا. كل خانة مكان مخصص لمعلومة ترسلونها وتعتمدونها.</p>
+  </div>
+  <div class="tabs" role="tablist" aria-label="أقسام المنيو">
+    <button class="tab" role="tab" aria-selected="true" aria-controls="panel-east" id="tab-east" data-tab="east">شرقية</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="panel-west" id="tab-west" data-tab="west">غربية</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="panel-cake" id="tab-cake" data-tab="cake">كيك ومناسبات</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="panel-order" id="tab-order" data-tab="order">الطلب</button>
+  </div>
+
+  <div class="menu-panel active" id="panel-east" role="tabpanel" aria-labelledby="tab-east"><div class="menu-grid">
+    <article class="menu-item"><div><h3>اسم الصنف الشرقي</h3><p>وصف مختصر والحجم أو العلبة المتوفرة.</p></div><div class="price-slot">يُضاف من عندكم</div></article>
+    <article class="menu-item"><div><h3>اسم الصنف الشرقي</h3><p>وصف مختصر والحجم أو العلبة المتوفرة.</p></div><div class="price-slot">يُضاف من عندكم</div></article>
+    <article class="menu-item"><div><h3>اسم الصنف الشرقي</h3><p>وصف مختصر والحجم أو العلبة المتوفرة.</p></div><div class="price-slot">يُضاف من عندكم</div></article>
+    <article class="menu-item"><div><h3>اسم الصنف الشرقي</h3><p>وصف مختصر والحجم أو العلبة المتوفرة.</p></div><div class="price-slot">يُضاف من عندكم</div></article>
+  </div></div>
+
+  <div class="menu-panel" id="panel-west" role="tabpanel" aria-labelledby="tab-west" hidden><div class="menu-grid">
+    <article class="menu-item"><div><h3>اسم الصنف الغربي</h3><p>وصف مختصر، بالقطعة أو العلبة.</p></div><div class="price-slot">يُضاف من عندكم</div></article>
+    <article class="menu-item"><div><h3>اسم الصنف الغربي</h3><p>وصف مختصر، بالقطعة أو العلبة.</p></div><div class="price-slot">يُضاف من عندكم</div></article>
+    <article class="menu-item"><div><h3>اسم الصنف الغربي</h3><p>وصف مختصر، بالقطعة أو العلبة.</p></div><div class="price-slot">يُضاف من عندكم</div></article>
+    <article class="menu-item"><div><h3>اسم الصنف الغربي</h3><p>وصف مختصر، بالقطعة أو العلبة.</p></div><div class="price-slot">يُضاف من عندكم</div></article>
+  </div></div>
+
+  <div class="menu-panel" id="panel-cake" role="tabpanel" aria-labelledby="tab-cake" hidden><div class="menu-grid">
+    <article class="menu-item"><div><h3>كيك جاهز</h3><p>الأصناف والأحجام المتوفرة يوميًا.</p></div><div class="price-slot">يُضاف من عندكم</div></article>
+    <article class="menu-item"><div><h3>كيك طلب خاص</h3><p>خيارات الحجم والتزيين ومدة الطلب المسبق.</p></div><div class="price-slot">يُضاف من عندكم</div></article>
+    <article class="menu-item"><div><h3>ضيافة المناسبات</h3><p>علب وتشكيلات المناسبات بحسب طلبكم.</p></div><div class="price-slot">يُضاف من عندكم</div></article>
+    <article class="menu-item"><div><h3>التغليف والإهداء</h3><p>خيارات التغليف وبطاقات الإهداء إن وجدت.</p></div><div class="price-slot">يُضاف من عندكم</div></article>
+  </div></div>
+
+  <div class="menu-panel" id="panel-order" role="tabpanel" aria-labelledby="tab-order" hidden><div class="menu-grid">
+    <article class="menu-item"><div><h3>طلب واتساب</h3><p>رابط يفتح محادثة برقم الطلبات المعتمد عندكم.</p></div><div class="price-slot">يُضاف من عندكم</div></article>
+    <article class="menu-item"><div><h3>طريقة الاستلام</h3><p>الاستلام من المحل أو التوصيل، بحسب الخدمة المتوفرة فعليًا.</p></div><div class="price-slot">تُضاف من عندكم</div></article>
+    <article class="menu-item"><div><h3>طلبات المناسبات</h3><p>مدة الطلب المسبق وطريقة تأكيد الطلب الخاص.</p></div><div class="price-slot">تُضاف من عندكم</div></article>
+    <article class="menu-item"><div><h3>طريقة الدفع</h3><p>وسائل الدفع المعتمدة عندكم.</p></div><div class="price-slot">تُضاف من عندكم</div></article>
+  </div></div>
+
+  <p class="menu-note">الأسماء والوصف والأسعار تُضاف من عندكم، ولا تُنشر أي معلومة قبل اعتمادها.</p>
+</div></section>
+
+<section id="steps"><div class="wrap">
+  <div class="section-head">
+    <div><span class="kicker">طريقة الطلب</span><h2>من المنيو إلى الاستلام في خطوات واضحة</h2></div>
+    <p>تصور لرحلة العميل داخل الموقع، وتُضبط التفاصيل النهائية بحسب طريقة عملكم.</p>
+  </div>
+  <div class="steps-grid">
+    <div class="steps">
+      <article class="step"><div class="step-num">١</div><h3>يختار من المنيو</h3><p>يتصفح العميل الأقسام والأصناف والأسعار بعد إضافتها من عندكم.</p></article>
+      <article class="step"><div class="step-num">٢</div><h3>يرسل طلبه واتساب</h3><p>زر واحد يفتح محادثة جاهزة برقم الطلبات الذي تعتمدونه.</p></article>
+      <article class="step"><div class="step-num">٣</div><h3>يؤكد التفاصيل</h3><p>الحجم والكمية وموعد الاستلام، وطلبات المناسبات بمدة تسبق تحددونها.</p></article>
+      <article class="step"><div class="step-num">٤</div><h3>يستلم طلبه</h3><p>من المحل أو بالتوصيل إن كانت الخدمة متوفرة عندكم.</p></article>
+    </div>
+    <article class="qr-card">
+      <h3>رمز QR للمحل والعلب</h3>
+      <p>رمز يوضع عند الكاشير أو على العلب، يمسحه العميل فيفتح المنيو والموقع مباشرة من جواله.</p>
+      <div class="qr-frame" aria-hidden="true">
+        <svg width="168" height="168" viewBox="0 0 168 168">
+          <rect width="168" height="168" fill="#fffdfb"/>
+          <g fill="#38101e">
+            <rect x="10" y="10" width="42" height="42" rx="6"/><rect x="116" y="10" width="42" height="42" rx="6"/><rect x="10" y="116" width="42" height="42" rx="6"/>
+          </g>
+          <g fill="#fffdfb">
+            <rect x="19" y="19" width="24" height="24" rx="4"/><rect x="125" y="19" width="24" height="24" rx="4"/><rect x="19" y="125" width="24" height="24" rx="4"/>
+          </g>
+          <g fill="#b83a5e">
+            <rect x="26" y="26" width="10" height="10" rx="2"/><rect x="132" y="26" width="10" height="10" rx="2"/><rect x="26" y="132" width="10" height="10" rx="2"/>
+          </g>
+          <g fill="#38101e">
+            <rect x="64" y="12" width="10" height="10"/><rect x="84" y="12" width="10" height="22"/><rect x="64" y="32" width="22" height="10"/>
+            <rect x="12" y="64" width="22" height="10"/><rect x="44" y="64" width="10" height="22"/><rect x="64" y="64" width="10" height="10"/>
+            <rect x="84" y="54" width="22" height="10"/><rect x="116" y="64" width="10" height="22"/><rect x="136" y="64" width="22" height="10"/>
+            <rect x="64" y="84" width="22" height="10"/><rect x="96" y="84" width="10" height="22"/><rect x="126" y="96" width="10" height="10"/>
+            <rect x="146" y="86" width="10" height="22"/><rect x="64" y="106" width="10" height="22"/><rect x="84" y="116" width="22" height="10"/>
+            <rect x="116" y="126" width="22" height="10"/><rect x="146" y="118" width="10" height="10"/><rect x="126" y="146" width="10" height="10"/>
+            <rect x="84" y="138" width="10" height="18"/><rect x="64" y="146" width="10" height="10"/><rect x="146" y="146" width="10" height="10"/>
+          </g>
+        </svg>
+      </div>
+      <div class="qr-caption">تصور للرمز فقط — يُولّد بعد اعتماد رابط الموقع النهائي</div>
+    </article>
+  </div>
+</div></section>
+
+<section id="visit" style="padding-top:8px"><div class="wrap">
+  <div class="section-head">
+    <div><span class="kicker">الموقع والتواصل</span><h2>مكان واحد للوصول والطلب</h2></div>
+    <p>تُستبدل الخانات التالية بمعلومات روعة الحلويات المؤكدة فقط.</p>
+  </div>
+  <div class="visit-grid">
+    <article class="visit-card">
+      <h3>معلومات تُضاف من عندكم</h3>
+      <div class="placeholder-box"><p><strong>ساعات العمل:</strong><br>تُضاف من عندكم.</p></div>
+      <div class="placeholder-box"><p><strong>العنوان:</strong><br>يُضاف من عندكم، مع رابط خرائط جوجل.</p></div>
+      <div class="placeholder-box"><p><strong>التواصل:</strong><br>رقم واتساب وحسابات التواصل تُضاف من عندكم.</p></div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#order">واتساب</a>
+        <a class="btn btn-ghost" href="#visit">حسابات التواصل</a>
+      </div>
+    </article>
+    <article class="map-card" aria-label="خريطة توضيحية دون موقع فعلي">
+      <svg class="map-svg" viewBox="0 0 800 560" preserveAspectRatio="none" aria-hidden="true">
+        <rect width="800" height="560" fill="#efdfd2"/>
+        <path d="M-40 430 C160 360 250 470 420 390 S690 250 850 310" fill="none" stroke="#fffdfb" stroke-width="54"/>
+        <path d="M90 -30 C150 150 90 300 190 590" fill="none" stroke="#fffdfb" stroke-width="42"/>
+        <path d="M520 -40 C470 140 610 260 560 600" fill="none" stroke="#fffdfb" stroke-width="38"/>
+        <path d="M-30 150 C220 200 480 110 830 180" fill="none" stroke="#f6d9e0" stroke-width="26"/>
+      </svg>
+      <div class="map-pin">روعة الحلويات<br><small>الموقع يُضاف من عندكم</small></div>
+      <div class="map-action">
+        <a class="btn btn-dark" href="#visit">رابط الخريطة يُضاف من عندكم</a>
+        <a class="btn btn-ghost" href="#order">اطلب عبر واتساب</a>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section id="order" style="padding-top:8px"><div class="wrap"><div class="cta">
+  <span class="kicker">الخطوة التالية</span>
+  <h2>أرسلوا المنيو والصور ومعلومات التواصل، ونحوّل هذا النموذج لموقعكم الفعلي.</h2>
+  <p>تصور أولي فقط، دون أسعار أو عنوان أو رقم أو ساعات عمل من عندنا. كل معلومة نهائية تأتي من روعة الحلويات وتُعتمد قبل النشر.</p>
+  <div class="hero-actions"><a class="btn btn-primary" href="#menu">راجع أقسام المنيو</a></div>
+</div></div></section>
+</main>
+
+<footer><div class="wrap footer-row">
+  <span>© <span id="year">2026</span> روعة الحلويات — نموذج للمعاينة</span>
+  <span>المنيو والأسعار والموقع والساعات تُضاف من عندكم.</span>
+</div></footer>
+
+<nav class="mobile-actions" aria-label="إجراءات سريعة">
+  <a class="wa" href="#order">واتساب</a>
+  <a class="alt" href="#menu">المنيو</a>
+  <a class="alt" href="#visit">الموقع</a>
+</nav>
+
+<script>
+var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-tab]'));
+var panels = Array.prototype.slice.call(document.querySelectorAll('.menu-panel'));
+function activateTab(tab){
+  tabs.forEach(function(t){ t.setAttribute('aria-selected', String(t === tab)); });
+  panels.forEach(function(p){
+    var active = p.id === 'panel-' + tab.dataset.tab;
+    p.classList.toggle('active', active);
+    p.hidden = !active;
+  });
+}
+tabs.forEach(function(tab){ tab.addEventListener('click', function(){ activateTab(tab); }); });
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
