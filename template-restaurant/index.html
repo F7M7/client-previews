@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Restaurant | One-Page Website Preview</title>
+<style>
+:root{--bg:#F7F5EE;--ink:#1C1F18;--muted:#7C7F72;--olive:#5A6636;--olive2:#3E4A24;--dark:#14160F;--line:#E3E0D2;--cream:#F2EFE3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:96px}
+.serif{font-family:Georgia,"Times New Roman",serif}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:20;background:rgba(20,22,15,.92);backdrop-filter:blur(10px);color:var(--cream)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+.brand{font-family:Georgia,serif;font-size:22px;letter-spacing:.14em;text-transform:uppercase}
+.links{display:flex;gap:26px;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.links a{color:var(--cream);text-decoration:none;opacity:.85}
+.reserve{background:var(--olive);color:#fff!important;opacity:1!important;padding:10px 22px;border-radius:999px;font-weight:700}
+.hero{background:radial-gradient(circle at 78% 18%,rgba(150,170,90,.5),transparent 42%),radial-gradient(circle at 15% 85%,rgba(90,102,54,.55),transparent 45%),linear-gradient(155deg,#23281A,#101208);color:var(--cream);padding:110px 0 84px}
+.hero .kicker{letter-spacing:.34em;text-transform:uppercase;font-size:13px;color:#B9C48F}
+.hero h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(46px,8vw,84px);line-height:1.04;margin:18px 0;max-width:12ch}
+.hero h1 i{color:#C9D69A}
+.hero p{max-width:52ch;color:rgba(242,239,227,.78);font-size:18px}
+.hero .cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.btn{display:inline-block;padding:15px 34px;border-radius:999px;font-weight:800;text-decoration:none}
+.btn.solid{background:var(--olive);color:#fff}
+.btn.line{border:1px solid rgba(242,239,227,.45);color:var(--cream)}
+.hero .meta{display:flex;gap:40px;margin-top:56px;padding-top:26px;border-top:1px solid rgba(242,239,227,.18);flex-wrap:wrap}
+.hero .meta b{display:block;font-family:Georgia,serif;font-size:22px;font-weight:400}
+.hero .meta span{color:rgba(242,239,227,.65);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+section{padding:72px 0 10px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;border-bottom:2px solid var(--ink);padding-bottom:16px;margin-bottom:34px}
+.sec-head h2{font-family:Georgia,serif;font-weight:400;font-size:38px}
+.sec-head span{color:var(--muted);font-size:14px}
+.menu-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px 64px}
+.dish{padding:16px 0;border-bottom:1px solid var(--line)}
+.dish .top{display:flex;align-items:baseline;gap:12px}
+.dish h3{font-family:Georgia,serif;font-weight:400;font-size:21px;white-space:nowrap}
+.dots{flex:1;border-bottom:2px dotted #C9C6B2;transform:translateY(-4px)}
+.dish .price{font-weight:900;color:var(--olive2);font-size:18px}
+.dish p{color:var(--muted);font-size:14px;margin-top:4px;max-width:44ch}
+.badge{display:inline-block;background:#EDF0DC;color:var(--olive2);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:999px;margin-left:8px;vertical-align:middle}
+.story{display:grid;grid-template-columns:.92fr 1.08fr;gap:56px;align-items:center}
+.story .photo{min-height:460px;border-radius:200px 200px 24px 24px;background:radial-gradient(circle at 35% 22%,#A8B877,transparent 52%),linear-gradient(165deg,#5A6636,#2C3517);position:relative}
+.story .photo::after{content:"Your dining room photo";position:absolute;left:0;right:0;bottom:22px;text-align:center;color:rgba(255,255,255,.88);font-weight:600}
+.story h2{font-family:Georgia,serif;font-weight:400;font-size:40px;line-height:1.15;margin-bottom:18px}
+.story p{color:var(--muted);margin-bottom:16px;max-width:54ch}
+.sign{font-family:Georgia,serif;font-style:italic;font-size:20px;color:var(--olive2)}
+.book{background:var(--dark);color:var(--cream);border-radius:28px;padding:48px;display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.book h2{font-family:Georgia,serif;font-weight:400;font-size:36px;line-height:1.15}
+.book p{color:rgba(242,239,227,.72);margin-top:12px}
+.book form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.book label{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:rgba(242,239,227,.65);display:grid;gap:7px}
+.book input,.book select{padding:14px 16px;border-radius:12px;border:1px solid rgba(242,239,227,.25);background:rgba(255,255,255,.06);color:var(--cream);font-size:15px;font-family:inherit}
+.book .full{grid-column:1/-1}
+.book button{border:none;cursor:pointer;font-size:16px}
+.visit{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.vcard{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px}
+.vcard h3{font-family:Georgia,serif;font-weight:400;font-size:21px;margin-bottom:10px}
+.vcard p,.vcard li{color:var(--muted);font-size:15px}
+.vcard ul{list-style:none;display:grid;gap:7px}
+.vcard .row{display:flex;justify-content:space-between}
+.vcard .row b{color:var(--ink)}
+footer{text-align:center;color:var(--muted);padding:60px 0 10px;font-size:14px}
+.bottomnav{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--dark);box-shadow:0 14px 40px rgba(20,22,15,.3);border-radius:999px;display:flex;gap:6px;padding:8px;z-index:30}
+.bottomnav a{text-decoration:none;color:rgba(242,239,227,.75);font-weight:700;padding:9px 20px;border-radius:999px;font-size:14px}
+.bottomnav a.on{background:var(--olive);color:#fff}
+@media(max-width:860px){.menu-cols,.story,.book,.visit{grid-template-columns:1fr}.links a:not(.reserve){display:none}.hero{padding:76px 0 60px}.story .photo{min-height:340px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<div class="brand">Your Restaurant</div>
+<nav class="links"><a href="#menu">Menu</a><a href="#story">Our story</a><a href="#visit">Visit</a><a class="reserve" href="#book">Reserve</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+<div class="kicker">Seasonal kitchen · Est. your year</div>
+<h1>Cooked slow, <i>served warm.</i></h1>
+<p>A short menu that changes with the market, bread from our own oven, and a room made for long evenings.</p>
+<div class="cta"><a class="btn solid" href="#book">Book a table</a><a class="btn line" href="#menu">Tonight's menu</a></div>
+<div class="meta">
+<div><b>Tue – Sun</b><span>Open days</span></div>
+<div><b>5 PM – 11 PM</b><span>Kitchen hours</span></div>
+<div><b>Your street</b><span>Your neighborhood</span></div>
+</div>
+</div></div>
+
+<div class="wrap">
+<section id="menu">
+<div class="sec-head"><h2>Tonight's menu</h2><span>Sample dishes — your real menu replaces these</span></div>
+<div class="menu-cols">
+<div class="dish"><div class="top"><h3>Charred Greens<span class="badge">Starter</span></h3><div class="dots"></div><div class="price">$12</div></div><p>Whipped feta, chili honey, grilled bread.</p></div>
+<div class="dish"><div class="top"><h3>Slow Lamb Shoulder</h3><div class="dots"></div><div class="price">$29</div></div><p>Smoked aubergine, herb salad, flatbread.</p></div>
+<div class="dish"><div class="top"><h3>Hand-Cut Pasta</h3><div class="dots"></div><div class="price">$21</div></div><p>Brown butter, sage, aged cheese, lemon.</p></div>
+<div class="dish"><div class="top"><h3>Wood-Oven Chicken</h3><div class="dots"></div><div class="price">$26</div></div><p>Half chicken, green sauce, crispy potatoes.</p></div>
+<div class="dish"><div class="top"><h3>Garden Salad</h3><div class="dots"></div><div class="price">$11</div></div><p>Whatever the market gave us this morning.</p></div>
+<div class="dish"><div class="top"><h3>Olive Oil Cake<span class="badge">Dessert</span></h3><div class="dots"></div><div class="price">$10</div></div><p>Citrus, mascarpone, pistachio.</p></div>
+</div>
+</section>
+
+<section id="story">
+<div class="story">
+<div class="photo"></div>
+<div>
+<h2>A small kitchen with a long memory</h2>
+<p>We started with one oven, six tables and recipes carried from home. The room grew, the menu changes with every season, but the rule stayed the same: cook what you'd serve family.</p>
+<p>Most of what lands on your plate travels less than a day to reach us — vegetables from nearby farms, bread baked here each afternoon, desserts made in-house.</p>
+<div class="sign">— Your chef's name, founder</div>
+</div>
+</div>
+</section>
+
+<section id="book">
+<div class="book">
+<div><h2>Reserve your evening</h2><p>Tell us the day and party size. We confirm by message within a few hours — no card needed to book.</p></div>
+<form>
+<label>Date<input type="date"></label>
+<label>Time<select><option>5:30 PM</option><option>7:00 PM</option><option>8:30 PM</option><option>10:00 PM</option></select></label>
+<label>Guests<select><option>2 guests</option><option>3 guests</option><option>4 guests</option><option>5+ guests</option></select></label>
+<label>Phone<input placeholder="+1 …"></label>
+<button class="btn solid full" type="button">Request reservation</button>
+</form>
+</div>
+</section>
+
+<section id="visit">
+<div class="sec-head"><h2>Visit us</h2><span>Walk-ins welcome at the counter</span></div>
+<div class="visit">
+<div class="vcard"><h3>Hours</h3><ul>
+<li class="row"><span>Tuesday – Thursday</span><b>5 – 10 PM</b></li>
+<li class="row"><span>Friday – Saturday</span><b>5 – 11 PM</b></li>
+<li class="row"><span>Sunday</span><b>12 – 9 PM</b></li>
+<li class="row"><span>Monday</span><b>Closed</b></li></ul></div>
+<div class="vcard"><h3>Find us</h3><p>Your street, your neighborhood, your city.<br>Two minutes from your nearest landmark.</p></div>
+<div class="vcard"><h3>Good to know</h3><ul><li>· Private corner for 12</li><li>· Kids' menu until 7 PM</li><li>· Step-free entrance</li></ul></div>
+</div>
+</section>
+
+<footer>Preview concept — your real menu, story, hours and photos replace everything here.</footer>
+</div>
+
+<nav class="bottomnav"><a class="on" href="#menu">Menu</a><a href="#story">Story</a><a href="#book">Reserve</a></nav>
+</body>
+</html>
